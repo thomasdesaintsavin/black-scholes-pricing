@@ -1,95 +1,101 @@
-# black-scholes-pricing
-Implémentation du modèle de Black-Scholes en Python avec calcul des Greeks et visualisations
+# Black-Scholes Pricing
 
-# Black-Scholes Pricing Project
+Implémentation en Python du modèle de Black-Scholes, avec calcul des Greeks, simulation Monte Carlo, volatilité implicite et une application Streamlit interactive.
 
-Implémentation en Python du modèle de Black-Scholes avec plusieurs fonctionnalités :
+## Fonctionnalités
 
-- Prix call & put (formule fermée)
-- Greeks (Delta, Gamma, Vega, Theta, Rho)
-- Simulation Monte Carlo (comparaison avec la formule fermée)
+- Prix des calls et des puts européens (formule fermée)
+- Greeks : Delta, Gamma, Vega, Theta, Rho
+- Simulation Monte Carlo et comparaison avec la formule fermée
 - Volatilité implicite (Newton-Raphson)
-- Visualisations (prix en fonction de la volatilité, comparaison Black-Scholes vs Monte Carlo)
+- Visualisations : prix en fonction de la volatilité, comparaison Black-Scholes et Monte Carlo
+- Smile de volatilité à partir des données réelles de Yahoo Finance
 
-# Installation
+## Installation
 
-Clonez le dépôt et installez les dépendances :
-
-bash
-git clone https://github.com/TonPseudo/black-scholes-pricing.git
+```bash
+git clone https://github.com/thomasdesaintsavin/black-scholes-pricing.git
 cd black-scholes-pricing
 pip install -r requirements.txt
+```
 
-# Formule Black-Scholes
+## Formule
 
-C = S0 * Φ(d1) - K * exp(-rT) * Φ(d2)
+```
+C  = S0 · Φ(d1) − K · exp(−rT) · Φ(d2)
+d1 = [ln(S0/K) + (r + σ²/2) T] / (σ √T)
+d2 = d1 − σ √T
+```
 
-d1 = [ln(S0/K) + (r + 0.5σ²)T] / (σ√T)
-d2 = d1 - σ√T
+## Utilisation
 
-# Utilisation
-
-Exécutez le script principal pour tester le modèle :
+```bash
 python3 black_scholes.py
+```
+
+Exemple de sortie :
+
+```
 Call = 10.45
 Put  = 5.57
 Monte Carlo = 10.46 | Black-Scholes = 10.45
 Vol implicite ≈ 0.2000
+```
 
-# Visualsations
+Visualisations :
 
-visualisation.py : prix du call en fonction de la volatilité
-compare_mc_bs.py : comparaison Monte Carlo vs Black-Scholes
+- `visualisation.py` : prix du call en fonction de la volatilité
+- `compare_mc_bs.py` : comparaison Monte Carlo et Black-Scholes
 
-# Tests unitaires
+## Tests unitaires
 
-Une suite de tests basée sur `pytest` est incluse pour vérifier la robustesse du code.  
-Les tests couvrent notamment :
+Les tests (`pytest`) vérifient :
 
-- la **parité put-call** : vérifie que C - P ≈ S - K e^{-rT}
-- la **comparaison Monte Carlo vs Black-Scholes** : les prix doivent être proches (<2 % d’écart)
-- la **volatilité implicite** : doit retrouver la valeur de σ à partir d’un prix donné
-- des **checks de cohérence sur les Greeks** (signes et plages attendues)
+- la **parité put-call** : C − P ≈ S − K·exp(−rT)
+- la **cohérence Monte Carlo et Black-Scholes** : écart inférieur à 2 %
+- la **volatilité implicite** : on retrouve σ à partir d'un prix donné
+- la **cohérence des Greeks** : signes et plages de valeurs attendus
 
-# Lancer les tests
-
-Dans le terminal, à la racine du projet :
+```bash
 pytest -q
+```
 
-Exemple de sortie typique :
-4 passed in 0.37s
+Sortie typique : `4 passed in 0.37s`.
 
+## Application Streamlit
 
-# Structure
-
-black-scholes-pricing/
-├── black_scholes.py
-├── visualisation.py
-├── compare_mc_bs.py
-├── requirements.txt
-├── README.md
-└── LICENSE
-
-# Application Streamlit
-
-Une application interactive est incluse pour manipuler le modèle Black-Scholes.  
-
-Lancer avec :
+```bash
 streamlit run app.py
+```
 
-Elle permet de :
+**Onglet 1 : Black-Scholes et Greeks**
 
-Onglet 1 – Black–Scholes & Greeks
-- Entrer les paramètres (S, K, T, r, σ)
-- Obtenir Call, Put et Greeks
-- Visualiser des courbes interactives (prix, delta, etc.)
+- Saisie des paramètres (S, K, T, r, σ)
+- Prix du call, du put et Greeks
+- Courbes interactives (prix, delta, etc.)
 
-Onglet 2 – Smile (Yahoo Finance)
-- Connexion directe à **Yahoo Finance** pour récupérer :
-  - Le prix spot de l’action
-  - Les chaînes d’options (calls & puts) pour différentes échéances
-- Calcul de la **volatilité implicite** par inversion de Black–Scholes (méthode de Brent)
-- Construction et affichage du **smile de volatilité** en fonction du strike
-- Filtres pour la liquidité : volume minimal et bid-ask spread
-- Résultats affichés sous forme de **tableau + graphique interactif**
+**Onglet 2 : Smile de volatilité (Yahoo Finance)**
 
+- Récupération du prix spot et des chaînes d'options (calls et puts) pour plusieurs échéances
+- Volatilité implicite par inversion de Black-Scholes (méthode de Brent)
+- Smile de volatilité en fonction du strike
+- Filtres de liquidité : volume minimal et écart bid-ask
+- Résultats sous forme de tableau et de graphique interactif
+
+## Structure
+
+```
+black-scholes-pricing/
+├── black_scholes.py     # pricing, Greeks, Monte Carlo, volatilité implicite
+├── visualisation.py     # prix du call en fonction de σ
+├── compare_mc_bs.py     # Monte Carlo et formule fermée
+├── yahoo_iv_smile.py    # smile de volatilité sur données Yahoo Finance
+├── app.py               # application Streamlit
+├── test_pricing.py      # tests unitaires
+├── requirements.txt
+└── LICENSE
+```
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).
